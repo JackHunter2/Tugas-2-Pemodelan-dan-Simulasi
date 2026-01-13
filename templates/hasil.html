@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hasil Perhitungan Antrian M/M/2</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<div class="container py-5">
+    <!-- Header -->
+    <div class="mb-4">
+        <a href="/" class="btn btn-outline-secondary mb-3">← Kembali ke Input</a>
+        <h1 class="mb-2">Hasil Perhitungan Antrian M/M/2</h1>
+        <p class="text-muted">Parameter Masukan: Waktu Antar Kedatangan = {{ waktu_kedatangan }} menit, Waktu Pelayanan = {{ waktu_pelayanan }} menit</p>
+    </div>
+
+    <!-- Main Results -->
+    <div class="row mb-5">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Parameter Sistem</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>λ (Laju Kedatangan)</strong>
+                                <br><small class="text-muted">pelanggan/menit</small>
+                            </div>
+                            <span class="badge bg-primary fs-6">{{ lamda }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>μ (Laju Pelayanan)</strong>
+                                <br><small class="text-muted">pelanggan/menit</small>
+                            </div>
+                            <span class="badge bg-primary fs-6">{{ mu }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>ρ (Pemanfaatan Pelayan)</strong>
+                                <br><small class="text-muted">{{ (rho * 100)|round(2) }}%</small>
+                            </div>
+                            <span class="badge bg-primary fs-6">{{ rho }}</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">Metrik Performa</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>W (Waktu dalam Sistem)</strong>
+                                <br><small class="text-muted">menit</small>
+                            </div>
+                            <span class="badge bg-success fs-6">{{ W }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>Wq (Waktu dalam Antrian)</strong>
+                                <br><small class="text-muted">menit</small>
+                            </div>
+                            <span class="badge bg-success fs-6">{{ Wq }}</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rumus -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0">📐 Rumus Perhitungan M/M/2</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>Laju Kedatangan dan Pelayanan:</h6>
+                            <div class="bg-light p-3 rounded mb-3">
+                                <p>$$\lambda = \frac{1}{\text{waktu antar kedatangan}}$$</p>
+                                <p>$$\mu = \frac{1}{\text{waktu pelayanan}}$$</p>
+                            </div>
+
+                            <h6>Pemanfaatan Pelayan:</h6>
+                            <div class="bg-light p-3 rounded mb-3">
+                                <p>$$\rho = \frac{\lambda}{2\mu}$$</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Waktu Rata-rata dalam Sistem:</h6>
+                            <div class="bg-light p-3 rounded mb-3">
+                                <p>$$W = \frac{1}{\mu - \frac{\lambda}{2}}$$</p>
+                            </div>
+
+                            <h6>Waktu Rata-rata dalam Antrian:</h6>
+                            <div class="bg-light p-3 rounded mb-3">
+                                <p>$$W_q = \frac{\lambda^2}{2\mu(\mu - \frac{\lambda}{2})}$$</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Langkah Perhitungan -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">📝 Langkah-Langkah Perhitungan</h5>
+                </div>
+                <div class="card-body">
+                    <div class="steps-container">
+                        {% for step in steps %}
+                            {% if step == '' %}
+                                <div style="margin-top: 1.5rem;"></div>
+                            {% else %}
+                                <div class="step-item">{{ step|safe }}</div>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="mt-5 text-center">
+        <a href="/" class="btn btn-primary btn-lg">Hitung Lagi</a>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

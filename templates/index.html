@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kalkulator Antrian M/M/2</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <!-- Header -->
+            <div class="mb-5 text-center">
+                <h1 class="mb-2">Kalkulator Antrian M/M/2</h1>
+                <p class="text-muted">Sistem Antrian dengan 2 Pelayan</p>
+            </div>
+
+            <!-- Input Form -->
+            <div class="card shadow-lg">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Input Parameter</h5>
+                </div>
+                <div class="card-body p-4">
+                    {% if error %}
+                    <div class="alert alert-danger" role="alert">
+                        <strong>Error!</strong> {{ error }}
+                    </div>
+                    {% endif %}
+
+                    <form method="POST" action="/hasil">
+                        <div class="mb-4">
+                            <label for="kedatangan" class="form-label fw-bold">
+                                Waktu Antar Kedatangan (menit)
+                            </label>
+                            <input 
+                                type="number" 
+                                step="0.01" 
+                                class="form-control form-control-lg" 
+                                id="kedatangan" 
+                                name="kedatangan" 
+                                placeholder="Contoh: 2.5" 
+                                required
+                            >
+                            <small class="d-block text-muted mt-2">
+                                Interval waktu rata-rata antara kedatangan dua pelanggan (dalam menit)
+                            </small>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="pelayanan" class="form-label fw-bold">
+                                Waktu Pelayanan per Pelayan (menit)
+                            </label>
+                            <input 
+                                type="number" 
+                                step="0.01" 
+                                class="form-control form-control-lg" 
+                                id="pelayanan" 
+                                name="pelayanan" 
+                                placeholder="Contoh: 3.0" 
+                                required
+                            >
+                            <small class="d-block text-muted mt-2">
+                                Waktu rata-rata yang dibutuhkan satu pelayan untuk melayani satu pelanggan (dalam menit)
+                            </small>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg w-100">
+                            Hitung Hasil
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Info Box -->
+            <div class="alert alert-info mt-4">
+                <h6 class="alert-heading">📌 Model M/M/2</h6>
+                <small class="d-block">
+                    <strong>M/M/2</strong> adalah model antrian dengan:
+                    <ul class="mb-0 mt-2">
+                        <li><strong>M</strong> = Distribusi kedatangan Poisson</li>
+                        <li><strong>M</strong> = Distribusi waktu pelayanan Eksponensial</li>
+                        <li><strong>2</strong> = Jumlah pelayan (server)</li>
+                    </ul>
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
